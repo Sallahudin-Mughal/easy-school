@@ -1,13 +1,12 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon, CheckCircleIcon } from "@/components/icons";
-import { HeroDashboard } from "./hero-dashboard";
+import { HomeHeroVisual } from "./home-hero-visual";
 
 export function HomeHero() {
   return (
     <section className="home-hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          {/* <span className="eyebrow">School management, connected</span> */}
           <h1 id="hero-title">
             <span className="hero-title-accent">
               Run your whole
@@ -23,9 +22,11 @@ export function HomeHero() {
             app.
           </p>
           <div className="hero-actions">
-            <Link className="button button-3d" href="/contact">
-              Book a demo <ArrowUpRightIcon size={17} strokeWidth={1.75} aria-hidden="true" />
-            </Link>
+            <span className="demo-cta-attention">
+              <Link className="button button-3d demo-cta-button" href="/contact">
+                Book a demo <ArrowUpRightIcon size={17} strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </span>
             <a className="text-link" href="#modules">
               Explore the 24 modules <ArrowRightIcon size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
@@ -42,18 +43,33 @@ export function HomeHero() {
             </li>
           </ul>
         </div>
-        <HeroDashboard />
+        <div className="hero-visual">
+          <HomeHeroVisual />
+        </div>
       </div>
-      <div className="wrap hero-trust">
-        <span>One platform. Every kind of school.</span>
-        <ul>
-          <li>Schools</li>
-          <li>Academies</li>
-          <li>Colleges</li>
-          <li>Learning centres</li>
-          <li>School networks</li>
-        </ul>
-        <span className="trust-caption">Made for Pakistan</span>
+
+      <div className="madefor-band" aria-label="Who EasySchool is for">
+        <div className="wrap">
+          <p className="madefor-title">Made for every kind of school in Pakistan</p>
+        </div>
+        <div className="madefor-marquee">
+          <div className="madefor-track">
+            <div className="madefor-group">
+              {["Primary & high schools", "Academies & coaching centres", "Colleges", "Madrasas & institutes", "School groups", "Primary & high schools", "Academies & coaching centres", "Colleges", "Madrasas & institutes", "School groups"].map((label, index) => (
+                <span className="madefor-pill" key={`a-${label}-${index}`}>
+                  {label}
+                </span>
+              ))}
+            </div>
+            <div className="madefor-group" aria-hidden="true">
+              {["Primary & high schools", "Academies & coaching centres", "Colleges", "Madrasas & institutes", "School groups", "Primary & high schools", "Academies & coaching centres", "Colleges", "Madrasas & institutes", "School groups"].map((label, index) => (
+                <span className="madefor-pill" key={`b-${label}-${index}`}>
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

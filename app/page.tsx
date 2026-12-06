@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -51,7 +51,7 @@ export default function Home() {
     <main id="main" className="home">
       <HomeHero />
 
-      <section className="metrics-band" aria-label="EasySchool at a glance">
+      <section className="metrics-band reveal" aria-label="EasySchool at a glance">
         <div className="wrap metrics-grid ">
           <div>
             <strong>24</strong>
@@ -74,14 +74,14 @@ export default function Home() {
 
       <section className="home-section modules-section" id="modules">
         <div className="wrap">
-          <div className="section-head split">
+          <div className="section-head split reveal">
             <div>
               <span className="eyebrow">The full toolkit</span>
               <h2>One place for every school workflow.</h2>
             </div>
             <p>
               From the front gate to the fee counter, the same record follows
-              the student — without a second spreadsheet.
+              the student - without a second spreadsheet.
             </p>
           </div>
           <ModuleCatalogue items={modules} />
@@ -92,7 +92,7 @@ export default function Home() {
 
       <section className="home-section roles-section" id="roles">
         <div className="wrap">
-          <div className="section-head split">
+          <div className="section-head split reveal">
             <div>
               <span className="eyebrow">For your whole team</span>
               <h2>Every role gets its own front door.</h2>
@@ -108,7 +108,7 @@ export default function Home() {
 
       <section className="home-section steps-section">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head reveal">
             <span className="eyebrow">Getting started</span>
             <h2>Three steps to a connected school.</h2>
             <p>
@@ -117,7 +117,7 @@ export default function Home() {
             </p>
           </div>
           <ol className="steps-list">
-            <li>
+            <li className="reveal" style={{ ["--reveal-delay" as string]: "60ms" }}>
               <span className="step-num">01</span>
               <span className="step-icon">
                 <ClipboardListIcon size={20} aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function Home() {
                 Add school details, academic sessions, classes and your team.
               </p>
             </li>
-            <li>
+            <li className="reveal" style={{ ["--reveal-delay" as string]: "140ms" }}>
               <span className="step-num">02</span>
               <span className="step-icon">
                 <UserPlusIcon size={20} aria-hidden="true" />
@@ -137,7 +137,7 @@ export default function Home() {
                 Organise student profiles, guardians and class assignments.
               </p>
             </li>
-            <li>
+            <li className="reveal" style={{ ["--reveal-delay" as string]: "220ms" }}>
               <span className="step-num">03</span>
               <span className="step-icon">
                 <RocketIcon size={20} aria-hidden="true" />
@@ -153,7 +153,7 @@ export default function Home() {
 
       <section className="home-section pricing-section" id="pricing">
         <div className="wrap">
-          <div className="section-head split">
+          <div className="section-head split reveal">
             <div>
               <span className="eyebrow">Plans for your school</span>
               <h2>A clear plan for every stage.</h2>
@@ -169,7 +169,7 @@ export default function Home() {
 
       <section className="home-section faq-section" id="faq">
         <div className="wrap faq-layout">
-          <div className="faq-intro">
+          <div className="faq-intro reveal">
             <span className="eyebrow">FAQ</span>
             <h2>A few things you might ask.</h2>
             <p>
@@ -180,7 +180,7 @@ export default function Home() {
               Talk to our team <ArrowRightIcon size={15} strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </div>
-          <div className="faq-list">
+          <div className="faq-list reveal" style={{ ["--reveal-delay" as string]: "120ms" }}>
             {faqs.map((faq, index) => (
               <details key={faq.question} open={index === 0}>
                 <summary>{faq.question}</summary>
@@ -193,7 +193,7 @@ export default function Home() {
 
       <section className="cta-band">
         <div className="wrap">
-          <div className="cta-panel">
+          <div className="cta-panel reveal reveal-scale">
             <div className="cta-copy">
               <span className="eyebrow light">Your next term starts here</span>
               <h2>Bring your school together.</h2>
@@ -207,7 +207,7 @@ export default function Home() {
                 Talk to sales <ArrowRightIcon size={15} strokeWidth={1.75} aria-hidden="true" />
               </Link>
               <small>
-                Local preview · registration is a review workflow. No payment is
+                Local preview - registration is a review workflow. No payment is
                 collected.
               </small>
             </div>

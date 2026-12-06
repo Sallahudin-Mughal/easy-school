@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -14,7 +14,7 @@ export function Pricing() {
 
   return (
     <>
-      <div className="pricing-switch" role="group" aria-label="Billing period">
+      <div className="pricing-switch reveal" role="group" aria-label="Billing period">
         <button
           type="button"
           aria-pressed={billing === "monthly"}
@@ -31,7 +31,7 @@ export function Pricing() {
         </button>
       </div>
       <div className="pricing-grid" id="pricing-grid">
-        {plans.map((plan) => {
+        {plans.map((plan, index) => {
           const featured = plan.id === "standard";
           const amount = planPrice(plan.id, billing);
           const students =
@@ -45,7 +45,8 @@ export function Pricing() {
           return (
             <article
               key={plan.id}
-              className={`plan-card ${featured ? "is-featured" : ""}`}
+              className={`plan-card ${featured ? "is-featured" : ""} reveal`}
+              style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
             >
               {featured && <span className="plan-badge">Growing schools</span>}
               <div className="plan-head">
@@ -58,10 +59,10 @@ export function Pricing() {
                 </div>
                 <small className="plan-caption">
                   {plan.id === "trial"
-                    ? "30-day trial · draft"
+                    ? "30-day trial — draft"
                     : plan.id === "enterprise"
                       ? "Scope and quotation required"
-                      : "Draft pricing · not a confirmed offer"}
+                      : "Draft pricing — not a confirmed offer"}
                 </small>
                 <p className="plan-desc">{plan.description}</p>
               </div>
@@ -100,7 +101,7 @@ export function Pricing() {
           );
         })}
       </div>
-      <div className="plan-includes">
+      <div className="plan-includes reveal" style={{ ["--reveal-delay" as string]: "120ms" }}>
         <span>
           <CheckCircleIcon size={14} strokeWidth={1.75} aria-hidden="true" /> Role-based dashboards
         </span>

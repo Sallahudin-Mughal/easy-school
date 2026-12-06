@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowDownIcon,
-  ArrowUpRightIcon,
-  BellIcon,
   CheckCircleIcon,
-  FileTextLineIcon,
   ShieldCheckLineIcon,
   SmartphoneIcon,
-  WalletLineIcon,
 } from "@/components/icons";
 import {
   ANDROID_APK_DOWNLOAD_URL,
@@ -17,6 +13,9 @@ import {
   ANDROID_APK_VERSION,
   isApkDownloadConfigured,
 } from "@/lib/app-download";
+import { HeroDashboard } from "@/components/hero-dashboard";
+import { ApkDownloadButton } from "@/components/apk-download-button";
+import { MobileAppFeatures } from "@/components/mobile-app-features";
 
 export const metadata: Metadata = {
   title: "Download mobile app",
@@ -24,23 +23,7 @@ export const metadata: Metadata = {
     "Download the EasySchool Android app for parents and school users. Get attendance, diary, fee and notice updates on your phone.",
 };
 
-const highlights = [
-  {
-    icon: BellIcon,
-    title: "Attendance and notices",
-    text: "See attendance updates and school announcements without waiting for a message thread.",
-  },
-  {
-    icon: FileTextLineIcon,
-    title: "Homework and diary",
-    text: "Daily diary entries and homework stay easy to find for parents.",
-  },
-  {
-    icon: WalletLineIcon,
-    title: "Fee visibility",
-    text: "Keep fee reminders and payment-related updates close when your school uses them.",
-  },
-];
+
 
 const installSteps = [
   "Download the APK file on your Android phone.",
@@ -51,7 +34,7 @@ const installSteps = [
 const safetyNotes = [
   "Use only the official EasySchool APK shared by your school.",
   "This Android package is for EasySchool users, not a public app-store listing yet.",
-  "If the install is blocked, check Android’s “Install unknown apps” setting for your browser or Files app.",
+  "If the install is blocked, check Android's \"Install unknown apps\" setting for your browser or Files app.",
 ];
 
 export default function MobileAppPage() {
@@ -61,12 +44,32 @@ export default function MobileAppPage() {
     <main id="main" className="home mobile-app-page">
       <section className="mobile-app-hero" aria-labelledby="mobile-app-title">
         <div className="wrap mobile-app-hero-grid">
-          <div className="mobile-app-copy">
-            <span className="eyebrow">Mobile app</span>
-            <h1 id="mobile-app-title">
-              EasySchool,
-              <br />
-              <em>in your pocket.</em>
+          <div className="mobile-app-copy reveal" style={{ ["--reveal-delay" as string]: "40ms" }}>
+            <div className="mobile-app-eyebrow-row">
+              <span className="eyebrow">Mobile app</span>
+              <img
+                src="/waving-robo.png"
+                alt=""
+                aria-hidden="true"
+                width={72}
+                height={72}
+                className="mobile-app-robo-mobile"
+              />
+            </div>
+            <h1 id="mobile-app-title" className="mobile-app-title">
+              <span className="mobile-app-title-text">
+                EasySchool,
+                <br />
+                <em>in your pocket.</em>
+              </span>
+              <img
+                src="/mini-robot-mascot.png"
+                alt=""
+                aria-hidden="true"
+                width={180}
+                height={180}
+                className="mobile-app-mascot-desktop"
+              />
             </h1>
             <p className="mobile-app-lede">
               Download the EasySchool Android app to keep attendance, diary,
@@ -76,20 +79,14 @@ export default function MobileAppPage() {
 
             <div className="mobile-app-actions">
               {configured ? (
-                <a
-                  className="button button-3d mobile-app-download"
-                  href={ANDROID_APK_DOWNLOAD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download Android APK
-                  <ArrowUpRightIcon size={17} strokeWidth={1.75} aria-hidden="true" />
-                </a>
+                <ApkDownloadButton href={ANDROID_APK_DOWNLOAD_URL} label="Download Android APK" />
               ) : (
-                <Link className="button button-3d mobile-app-download" href="/contact">
-                  Request download link
-                  <ArrowUpRightIcon size={17} strokeWidth={1.75} aria-hidden="true" />
-                </Link>
+                <span className="demo-cta-attention">
+                  <Link className="button button-3d demo-cta-button mobile-app-download" href="/contact">
+                    Request download link
+                    <ArrowDownIcon size={17} strokeWidth={1.75} aria-hidden="true" />
+                  </Link>
+                </span>
               )}
               <a className="text-link" href="#install-steps">
                 How to install <ArrowDownIcon size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -97,18 +94,33 @@ export default function MobileAppPage() {
             </div>
 
             <div className="mobile-app-meta" aria-label="App details">
-              <span>
-                <strong>{ANDROID_APK_VERSION}</strong>
-                <small>Version</small>
-              </span>
-              <span>
-                <strong>{ANDROID_APK_SIZE}</strong>
-                <small>APK size</small>
-              </span>
-              <span>
-                <strong>{ANDROID_APK_MIN_ANDROID}</strong>
-                <small>Compatible</small>
-              </span>
+              <div className="mobile-app-meta-card tone-green">
+                <span className="mobile-app-meta-icon" aria-hidden="true">
+                  <SmartphoneIcon size={18} />
+                </span>
+                <div className="mobile-app-meta-copy">
+                  <strong>{ANDROID_APK_VERSION}</strong>
+                  <small>Version</small>
+                </div>
+              </div>
+              <div className="mobile-app-meta-card tone-amber">
+                <span className="mobile-app-meta-icon" aria-hidden="true">
+                  <ArrowDownIcon size={18} />
+                </span>
+                <div className="mobile-app-meta-copy">
+                  <strong>{ANDROID_APK_SIZE}</strong>
+                  <small>APK size</small>
+                </div>
+              </div>
+              <div className="mobile-app-meta-card tone-sky">
+                <span className="mobile-app-meta-icon" aria-hidden="true">
+                  <ShieldCheckLineIcon size={18} />
+                </span>
+                <div className="mobile-app-meta-copy">
+                  <strong>{ANDROID_APK_MIN_ANDROID}</strong>
+                  <small>Compatible</small>
+                </div>
+              </div>
             </div>
 
             {!configured ? (
@@ -118,62 +130,15 @@ export default function MobileAppPage() {
             ) : null}
           </div>
 
-          <div className="mobile-app-visual" aria-hidden="true">
-            <div className="mobile-app-device">
-              <div className="mobile-app-device-notch" />
-              <div className="mobile-app-device-screen">
-                <div className="mobile-app-screen-top">
-                  <span className="mobile-app-screen-brand">
-                    <SmartphoneIcon size={16} strokeWidth={1.7} />
-                    EasySchool
-                  </span>
-                  <span className="mobile-app-screen-pill">Parent app</span>
-                </div>
-
-                <div className="mobile-app-screen-card">
-                  <p className="mobile-app-screen-label">Today</p>
-                  <h2>Ayesha is present</h2>
-                  <p>Attendance was marked at 8:21 AM.</p>
-                </div>
-
-                <div className="mobile-app-screen-list">
-                  <div className="mobile-app-screen-item">
-                    <span className="mobile-app-screen-icon tone-green">
-                      <FileTextLineIcon size={15} strokeWidth={1.75} />
-                    </span>
-                    <div>
-                      <b>Diary updated</b>
-                      <small>English homework added</small>
-                    </div>
-                  </div>
-                  <div className="mobile-app-screen-item">
-                    <span className="mobile-app-screen-icon tone-amber">
-                      <WalletLineIcon size={15} strokeWidth={1.75} />
-                    </span>
-                    <div>
-                      <b>Fee reminder</b>
-                      <small>September challan available</small>
-                    </div>
-                  </div>
-                  <div className="mobile-app-screen-item">
-                    <span className="mobile-app-screen-icon tone-sky">
-                      <BellIcon size={15} strokeWidth={1.75} />
-                    </span>
-                    <div>
-                      <b>School notice</b>
-                      <small>PTM schedule shared</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="mobile-app-visual reveal reveal-scale" style={{ ["--reveal-delay" as string]: "140ms" }}>
+            <HeroDashboard />
           </div>
         </div>
       </section>
 
       <section className="home-section mobile-app-highlights" aria-labelledby="app-highlights-title">
         <div className="wrap">
-          <div className="section-head split">
+          <div className="section-head split reveal">
             <div>
               <span className="eyebrow">What you get</span>
               <h2 id="app-highlights-title">The school day, without the chasing.</h2>
@@ -184,23 +149,13 @@ export default function MobileAppPage() {
             </p>
           </div>
 
-          <div className="mobile-app-cards">
-            {highlights.map((item) => (
-              <article key={item.title} className="mobile-app-card">
-                <span className="icon-tile tone-forest">
-                  <item.icon size={22} aria-hidden="true" />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
+          <MobileAppFeatures />
         </div>
       </section>
 
       <section className="home-section mobile-app-install" id="install-steps" aria-labelledby="install-title">
         <div className="wrap mobile-app-install-grid">
-          <div className="mobile-app-install-card">
+          <div className="mobile-app-install-card reveal">
             <span className="eyebrow">Install on Android</span>
             <h2 id="install-title">Download and install in minutes.</h2>
             <ol className="mobile-app-steps">
@@ -213,7 +168,7 @@ export default function MobileAppPage() {
             </ol>
           </div>
 
-          <div className="mobile-app-safety">
+          <div className="mobile-app-safety reveal" style={{ ["--reveal-delay" as string]: "120ms" }}>
             <div className="mobile-app-safety-head">
               <span className="icon-tile tone-clay">
                 <ShieldCheckLineIcon size={22} aria-hidden="true" />
@@ -233,23 +188,15 @@ export default function MobileAppPage() {
             </ul>
             <div className="mobile-app-safety-actions">
               {configured ? (
-                <a
-                  className="button button-3d"
-                  href={ANDROID_APK_DOWNLOAD_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download APK
-                  <ArrowUpRightIcon size={17} strokeWidth={1.75} aria-hidden="true" />
-                </a>
+                <ApkDownloadButton href={ANDROID_APK_DOWNLOAD_URL} label="Download APK" className="apk-download-compact" />
               ) : (
                 <Link className="button button-3d" href="/contact">
                   Talk to our team
-                  <ArrowUpRightIcon size={17} strokeWidth={1.75} aria-hidden="true" />
+                  <ArrowDownIcon size={17} strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               )}
               <p className="mobile-app-file-note">
-                Android package · {ANDROID_APK_VERSION} · {ANDROID_APK_SIZE}
+                Android package - {ANDROID_APK_VERSION} - {ANDROID_APK_SIZE}
               </p>
             </div>
           </div>

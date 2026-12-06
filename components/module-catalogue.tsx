@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import {
   BellIcon,
   BillCheckIcon,
@@ -56,19 +57,15 @@ const moduleIcons: Record<string, typeof UsersGroupRoundedIcon> = {
   "Bilingual Ready": TranslationIcon,
 };
 
-const categories = [
-  "All",
-  "Student & staff",
-  "Attendance & classes",
-  "Fees & payroll",
-  "Exams & reports",
-  "Communication",
-  "Platform",
-] as const;
+type Category =
+  | "Student & staff"
+  | "Attendance & classes"
+  | "Fees & payroll"
+  | "Exams & reports"
+  | "Communication"
+  | "Platform";
 
-type Category = (typeof categories)[number];
-
-const categoryByTitle: Record<string, Exclude<Category, "All">> = {
+const categoryByTitle: Record<string, Category> = {
   "Student Management": "Student & staff",
   "Staff & Teachers": "Student & staff",
   "Guardian / Parent Records": "Student & staff",
@@ -95,7 +92,7 @@ const categoryByTitle: Record<string, Exclude<Category, "All">> = {
   "Bilingual Ready": "Platform",
 };
 
-const toneByCategory: Record<Exclude<Category, "All">, string> = {
+const toneByCategory: Record<Category, string> = {
   "Student & staff": "forest",
   "Attendance & classes": "teal",
   "Fees & payroll": "clay",
@@ -105,8 +102,6 @@ const toneByCategory: Record<Exclude<Category, "All">, string> = {
 };
 
 export function ModuleCatalogue({ items }: { items: Feature[] }) {
-  const [active, setActive] = useState<Category>("All");
-
   const modules = useMemo(
     () =>
       items.map((item) => ({
@@ -117,41 +112,25 @@ export function ModuleCatalogue({ items }: { items: Feature[] }) {
     [items],
   );
 
-  const counts = useMemo(() => {
-    const next = new Map<Category, number>([["All", modules.length]]);
-    for (const module of modules) {
-      next.set(module.category, (next.get(module.category) ?? 0) + 1);
-    }
-    return next;
-  }, [modules]);
-
-  const visible =
-    active === "All"
-      ? modules
-      : modules.filter((module) => module.category === active);
+  function handleCardPointerMove(event: ReactPointerEvent<HTMLElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  }
 
   return (
     <div className="module-catalogue">
-      <div className="filter-row" role="group" aria-label="Filter modules by category">
-        {categories.map((category) => (
-          <button
-            key={category}
-            type="button"
-            className="filter-chip"
-            aria-pressed={active === category}
-            onClick={() => setActive(category)}
-          >
-            {category}
-            <span>{counts.get(category) ?? 0}</span>
-          </button>
-        ))}
-      </div>
-      <div className="module-grid" aria-live="polite">
-        {visible.map(({ item, Icon, category }) => {
+      <div className="module-grid">
+        {modules.map(({ item, Icon, category }, index) => {
           const [, title, description, planned] = item;
           const tone = toneByCategory[category];
           return (
-            <article key={title} className={`module-card tone-${tone}`}>
+            <article
+              key={title}
+              className={`module-card tone-${tone} reveal`}
+              style={{ ["--reveal-delay" as string]: `${(index % 4) * 70}ms` }}
+              onPointerMove={handleCardPointerMove}
+            >
               <span className="icon-tile">
                 <Icon size={21} aria-hidden="true" />
               </span>
@@ -165,7 +144,7 @@ export function ModuleCatalogue({ items }: { items: Feature[] }) {
           );
         })}
       </div>
-      <p className="module-note">
+      <p className="module-note reveal">
         Modules marked Planned need implementation or integration confirmation
         before release.
       </p>

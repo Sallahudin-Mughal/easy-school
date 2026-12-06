@@ -57,6 +57,7 @@ export function SiteFooter() {
               width={180}
               height={180}
               loading="lazy"
+              className="footer-robot-img"
             />
           </div>
         </div>

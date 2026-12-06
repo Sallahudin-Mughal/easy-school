@@ -1,4 +1,4 @@
-import {
+﻿import {
   HeartIcon,
   ShieldCheckIcon,
   SquareAcademicCap2Icon,
@@ -34,7 +34,11 @@ export function RolesGrid({ items }: { items: Feature[] }) {
         const Icon = roleIcons[index % roleIcons.length];
         const tone = roleTones[index % roleTones.length];
         return (
-          <article key={title} className={`role-card tone-${tone}`}>
+          <article
+            key={title}
+            className={`role-card tone-${tone} reveal`}
+            style={{ ["--reveal-delay" as string]: `${(index % 3) * 90}ms` }}
+          >
             <span className="icon-tile">
               <Icon size={21} aria-hidden="true" />
             </span>
