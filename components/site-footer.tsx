@@ -41,7 +41,6 @@ export function SiteFooter() {
             <Link href="/#roles">Roles</Link>
             <Link href="/#pricing">Pricing</Link>
             <Link href="/mobile-app">Mobile app</Link>
-            <Link href="/#faq">FAQ</Link>
           </div>
           <div>
             <b>Company</b>

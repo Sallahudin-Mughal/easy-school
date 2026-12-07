@@ -13,38 +13,7 @@ import { RolesGrid } from "@/components/roles-grid";
 import { Pricing } from "@/components/pricing";
 import { modules, roles } from "@/lib/catalogue";
 
-const faqs = [
-  {
-    question: "Do I need to install anything?",
-    answer:
-      "The ERP is accessed through a web browser. The companion parent mobile app has its own installation and rollout process.",
-  },
-  {
-    question: "How is access to school data managed?",
-    answer:
-      "The ERP uses staff roles and permissions. Parent accounts are linked to their own children, with access checks on the school backend.",
-  },
-  {
-    question: "Can parents pay school fees online?",
-    answer:
-      "The ERP includes a configurable online payment workflow. A supported production gateway must be connected before accepting real payments. JazzCash and EasyPaisa availability is not yet confirmed.",
-  },
-  {
-    question: "How do WhatsApp reminders work?",
-    answer:
-      "Manual WhatsApp reminder links are supported. Automated messages depend on a configured provider and its applicable usage costs.",
-  },
-  {
-    question: "Can I change or cancel my plan?",
-    answer:
-      "Commercial terms are still being finalised. The plans shown here are layout examples, not active subscriptions, and no payment is collected on this website.",
-  },
-  {
-    question: "Is Urdu available?",
-    answer:
-      "Urdu localisation is included in the planned feature catalogue. Full interface availability needs confirmation before release.",
-  },
-];
+
 
 export default function Home() {
   return (
@@ -167,29 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-section faq-section" id="faq">
-        <div className="wrap faq-layout">
-          <div className="faq-intro reveal">
-            <span className="eyebrow">FAQ</span>
-            <h2>A few things you might ask.</h2>
-            <p>
-              Still deciding what your school needs? Tell us about your team and
-              we will walk through the modules with you.
-            </p>
-            <Link className="text-link" href="/contact">
-              Talk to our team <ArrowRightIcon size={15} strokeWidth={1.75} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="faq-list reveal" style={{ ["--reveal-delay" as string]: "120ms" }}>
-            {faqs.map((faq, index) => (
-              <details key={faq.question} open={index === 0}>
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+
 
       <section className="cta-band">
         <div className="wrap">

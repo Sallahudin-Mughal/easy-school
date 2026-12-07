@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRightIcon,
@@ -16,7 +17,6 @@ const links = [
   { label: "Roles", href: "/#roles" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Mobile app", href: "/mobile-app" },
-  { label: "FAQ", href: "/#faq" },
 ];
 
 export function Brand() {
@@ -47,6 +47,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
@@ -57,6 +58,28 @@ export function SiteHeader() {
     };
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle("nav-open", open);
+    return () => {
+      document.body.classList.remove("nav-open");
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onResize = () => {
+      if (window.innerWidth > 980) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, [open]);
 
   function changeTheme() {
@@ -71,13 +94,14 @@ export function SiteHeader() {
         <Brand />
         <button
           ref={toggle}
+          type="button"
           className="menu"
           aria-controls="navlinks"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? <CloseIcon size={20} strokeWidth={1.75} /> : <MenuIcon size={20} strokeWidth={1.75} />}
+          {open ? <CloseIcon size={20} strokeWidth={1.75} aria-hidden="true" /> : <MenuIcon size={20} strokeWidth={1.75} aria-hidden="true" />}
         </button>
         <nav
           aria-label="Main navigation"
